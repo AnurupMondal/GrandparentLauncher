@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Data extraction rules to protect sensitive authentication data.
+   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Include all data by default -->
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <include domain="external" path="." />
+
+        <!-- Exclude sensitive authentication preferences -->
+        <exclude domain="sharedpref" path="auth_prefs.xml" />
+        <exclude domain="sharedpref" path="settings_prefs.xml" />
+        <exclude domain="sharedpref" path="voice_feedback_prefs.xml" />
+
+        <!-- Exclude database containing contact and call data for privacy -->
+        <exclude domain="database" path="grandparent_launcher_database" />
+    </cloud-backup>
+
+    <device-transfer>
+        <!-- Include all data by default -->
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <include domain="external" path="." />
+
+        <!-- Exclude sensitive authentication preferences -->
+        <exclude domain="sharedpref" path="auth_prefs.xml" />
+        <exclude domain="sharedpref" path="settings_prefs.xml" />
+        <exclude domain="sharedpref" path="voice_feedback_prefs.xml" />
+
+        <!-- Exclude database containing contact and call data for privacy -->
+        <exclude domain="database" path="grandparent_launcher_database" />
+    </device-transfer>
+</data-extraction-rules>

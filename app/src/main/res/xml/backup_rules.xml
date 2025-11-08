@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Backup rules to exclude sensitive authentication data.
+   See https://developer.android.com/guide/topics/data/autobackup
+-->
+<full-backup-content>
+    <!-- Include all data by default -->
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
+    <include domain="external" path="." />
+
+    <!-- Exclude sensitive authentication preferences -->
+    <exclude domain="sharedpref" path="auth_prefs.xml" />
+    <exclude domain="sharedpref" path="settings_prefs.xml" />
+    <exclude domain="sharedpref" path="voice_feedback_prefs.xml" />
+
+    <!-- Exclude missed calls data for privacy -->
+    <exclude domain="database" path="grandparent_launcher_database" />
+</full-backup-content>
